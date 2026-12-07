@@ -1,0 +1,15 @@
+{
+  "name": "dev-team-core",
+  "version": "1.2.0",
+  "description": "通用开发团队子代理集（与具体项目无关）：architect（规划）/ plan-critic（方案评审）/ backend-dev / frontend-dev / h5-dev / qa-engineer / reviewer（实现终审）/ browser-tester / docs-governor；需求 / 决策层不设子代理，由主代理承担。角色提示词只放职责边界与交接纪律，具体命令与红线从被服务仓库的 AGENTS.md / CONTRIBUTING / package 脚本发现。附带 dev-team 技能：派单模板、实现内环与 R1–R3 评审节奏（含 OCR 委托）、「角色不可用时用 general-purpose 兜底」的规则，以及与 project-lifecycle 的分工与优先级。",
+  "description_i18n": {
+    "zh-CN": "通用开发团队子代理集（9 角色），可用于任意代码仓库；需求 / 决策层由主代理承担，方案评审 plan-critic 与实现终审 reviewer 分开，可分别配模型；随带派单与兜底规则（专用角色不可用时用 general-purpose 顶替，门禁不降级）。",
+    "en": "Portable dev-team subagents (9 roles) for any repository, with the lead owning requirements and decisions and plan-critic and reviewer split into separate agents; plus a dispatch/fallback skill: when a role agent is unavailable, the lead falls back to general-purpose without lowering gates."
+  },
+  "author": {
+    "name": "Lin"
+  },
+  "license": "MIT",
+  "agents": "agents",
+  "skills": "skills"
+}
