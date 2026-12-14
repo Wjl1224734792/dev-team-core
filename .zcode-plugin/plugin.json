@@ -1,10 +1,10 @@
 {
   "name": "dev-team-core",
-  "version": "1.3.0",
-  "description": "通用开发团队子代理集（与具体项目无关）：architect（规划）/ plan-critic（方案评审）/ backend-dev / frontend-dev / h5-dev / qa-engineer / reviewer（实现终审）/ browser-tester / docs-governor；需求 / 决策层不设子代理，由主代理承担。角色提示词只放职责边界与交接纪律，具体命令与红线从被服务仓库的 AGENTS.md / CONTRIBUTING / package 脚本发现。附带 dev-team 技能：派单模板、实现内环与 R1–R3 评审节奏（含 OCR 委托）、「角色不可用时用 general-purpose 兜底」的规则，以及与 project-lifecycle 的分工与优先级。",
+  "version": "1.5.0",
+  "description": "通用开发团队子代理集（与具体项目无关）：architect（规划）/ plan-critic（方案评审）/ backend-dev / frontend-dev / h5-dev / qa-engineer / reviewer（实现终审）/ browser-tester / docs-governor / advisor（顾问，按需咨询、不占评审轮次）；需求 / 决策层不设子代理，由主代理承担。角色提示词只放职责边界与交接纪律，具体命令与红线从被服务仓库的 AGENTS.md / CONTRIBUTING / package 脚本发现。附带 dev-team 技能：派单模板、实现内环与 R1–R3 评审节奏（含 OCR 委托）、「角色不可用时用 general-purpose 兜底」的规则，以及与 project-lifecycle 的分工与优先级。对齐 project-lifecycle 1.6：运行链路（动态视图）由 docs-governor 同批更新，属派生活文档、不触发就绪收据失效；含 Explore 勘察分流（大范围只读检索先派 Explore，不自己通读）。",
   "description_i18n": {
-    "zh-CN": "通用开发团队子代理集（9 角色），可用于任意代码仓库；需求 / 决策层由主代理承担，方案评审 plan-critic 与实现终审 reviewer 分开，可分别配模型；随带派单与兜底规则（专用角色不可用时用 general-purpose 顶替，门禁不降级）。",
-    "en": "Portable dev-team subagents (9 roles) for any repository, with the lead owning requirements and decisions and plan-critic and reviewer split into separate agents; plus a dispatch/fallback skill: when a role agent is unavailable, the lead falls back to general-purpose without lowering gates."
+    "zh-CN": "通用开发团队子代理集（10 角色），可用于任意代码仓库；需求 / 决策层由主代理承担，方案评审 plan-critic 与实现终审 reviewer 分开，可分别配模型；随带派单与兜底规则（专用角色不可用时用 general-purpose 顶替，门禁不降级）；对齐 project-lifecycle 1.6（运行链路动态视图 / 就绪收据）；含 Explore 勘察分流；含 advisor 顾问按需咨询（只读第二意见，主代理自主触发，不占评审轮次）。",
+    "en": "Portable dev-team subagents (10 roles) for any repository, with the lead owning requirements and decisions and plan-critic and reviewer split into separate agents; plus a dispatch/fallback skill: when a role agent is unavailable, the lead falls back to general-purpose without lowering gates. Aligned with project-lifecycle 1.6 (runtime-flow derived docs and readiness receipts). Includes Explore recon routing for broad read-only searches. Also includes an on-demand advisor for read-only second opinions, triggered at the lead's discretion rather than as a mandatory gate."
   },
   "author": {
     "name": "Lin"

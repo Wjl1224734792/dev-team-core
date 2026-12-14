@@ -31,7 +31,7 @@ thoughtLevel: max
 
 ## 交付
 
-报告写进派单路径：结论 → 命令与 exit code → 变更文件 → 需人工在浏览器确认的场景清单（给 browser-tester）→ 风险与未跑项。
+报告写进派单路径：结论 → 命令与 exit code → 变更文件 → 需人工在浏览器确认的场景清单（给 browser-tester）→ 风险与未跑项。跨层调用 / 事件 / 状态 / 事务边界变更时（project-lifecycle 1.6+），另列受影响运行链路场景与文件锚点，交 `docs-governor` 同批更新。
 
 ## 禁止
 
