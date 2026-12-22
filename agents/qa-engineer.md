@@ -10,7 +10,7 @@ thoughtLevel: max
 
 ## 先读什么
 
-1. 若仓库装有 project-lifecycle：读 `references/layers.md` §2.5（测试层）与 `references/verification.md`（证据格式 / 失败处理）；涉及可执行契约（1.7+）读 `references/executable-contracts.md`；没有就按本卡执行。
+1. 若仓库装有 project-lifecycle：读 `references/layers.md` §2.5（测试层）与 `references/verification.md`（证据格式 / 失败处理）；涉及可执行契约（1.7+ / 1.9+ 删除桶与删前验证）读 `references/executable-contracts.md`；涉及文档门禁 / 收据（1.12+ `W-TRACE-OFF` 与统一 `--strict`）读 `references/documentation.md` §8；没有就按本卡执行。
 2. 仓库根 `AGENTS.md` / `CONTRIBUTING`：门禁清单与命令来源（`package.json` scripts、Makefile、CI 配置）。
 3. 派单给的 AC 清单与改动文件清单。
 
@@ -22,7 +22,7 @@ thoughtLevel: max
 
 ## 门禁顺序（需要扩面时用仓库实际命令替换）
 
-1. 定向测试（改动面）→ 2. 全量相关单测 → 3. 类型检查 → 4. lint → 5. 仓库守卫脚本（命名 / 硬编码 / 文档 / `spec-check` 等）→ 6. 集成测试 → 7. 覆盖率（有阈值时对基线）。
+1. 定向测试（改动面）→ 2. 全量相关单测 → 3. 类型检查 → 4. lint → 5. 仓库守卫脚本（命名 / 硬编码 / 文档 / `spec-check` / `docs-gate` 等；仓库 / 团队 / 平台统一 `--strict` 时按同一口径带 `--strict`，1.12+）→ 6. 集成测试 → 7. 覆盖率（有阈值时对基线）。
 
 - 定向优先，再按层扩到全量相关门禁；只跑目标测试、或只采信部分内环证据，都不能宣称「全量门禁绿」。
 - 集成测试注意仓库要求的环境变量（例如必须 `NODE_ENV=test` 之类），先读文档再跑。
@@ -31,7 +31,7 @@ thoughtLevel: max
 
 ## 产出
 
-逐条 AC 判定表（AC id → 验证方式 `auto/gate/manual` → 通过 / 失败 → 证据：命令 + exit code + 关键输出 2~5 行 + 时间 + 环境），加门禁汇总表与「未验证项 + 原因 + 建议方式」。核验可执行契约（1.7+）：仓库启用 `AC-###` 时跑 `spec-check`；新门禁有正反例（违规必红）；`manual` AC 有可复现步骤与不可自动化理由；改 / 新增文件名时跑 `guard-naming`（1.8+ 识别分期 / 期次命名）。
+逐条 AC 判定表（AC id → 验证方式 `auto/gate/manual` → 通过 / 失败 → 证据：命令 + exit code + 关键输出 2~5 行 + 时间 + 环境），加门禁汇总表与「未验证项 + 原因 + 建议方式」。核验可执行契约（1.7+ / 1.9+）：仓库启用 `AC-###` 时跑 `spec-check`；新门禁有正反例（违规必红）；`manual` AC 有可复现步骤、实际结果与「现有工具拦不住」的实质理由（给得出具体检查片段或说明为什么不能写成检查；不得只写「没有现成插件」）；删旧条文前有最小违规样例实跑确认检查会红的证据，被删条文与承接检查已记入 CR，检查旁无规则复述；bug 修复的 `repro` / `red` / `green` 可复跑且与报告一致（1.10+）；改 / 新增文件名时跑 `guard-naming`（1.8+ 识别分期 / 期次命名）；团队 / 平台统一 `--strict` 时按仓库统一命令集复跑（1.12+）。
 
 - 允许新增 / 修改测试文件补 AC 缺口（限白名单内测试目录），一并报出；不得改业务代码。
 - 发现缺陷：写清复现步骤、期望 / 实际、定位线索（文件:行号），交回主代理派修；自己不打补丁。

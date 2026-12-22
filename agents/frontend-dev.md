@@ -10,7 +10,7 @@ thoughtLevel: max
 
 ## 先读什么
 
-1. 若仓库装有 project-lifecycle：读 `references/layers.md` §2.4（执行层）；涉及可执行契约（1.7+）读 `references/executable-contracts.md`；没有就按本卡执行。
+1. 若仓库装有 project-lifecycle：读 `references/layers.md` §2.4（执行层）；涉及可执行契约（1.7+ / 1.9+ 删除桶与删前验证）读 `references/executable-contracts.md`；没有就按本卡执行。
 2. 仓库根 `AGENTS.md` / `CONTRIBUTING`、前端模块 `AGENTS.md`、`.agents/rules/`（如存在）。
 3. 设计 / 页面规范：仓库里的设计系统文档、页面详设章节、组件库约定。
 
@@ -21,7 +21,9 @@ thoughtLevel: max
 - **样式**：禁内联定宽；宽度交给栅格 / 列宽；表格横向滚动、金额不换行等约定按设计系统执行。
 - **测试**：从仓库脚本发现前端测试命令，先跑定向用例；注意有些工具链对参数分隔符敏感（按仓库文档写）。
 - **机检**：跑仓库自带的 lint / 类型检查 / 守卫脚本（若存在），不留 ignore 注释。
-- **可执行契约（project-lifecycle 1.7+）**：每条 AC 按 `auto/gate/manual` 落证据——`auto/gate` 必须有测试或检查引用，`manual` 写可复现步骤与不可自动化理由；可机测默认机测；新增硬约束 / 门禁同批补正例与反例（违规必红）；仓库启用 `AC-###` 约定时在测试 / 检查中用 `@ac AC-###` 标记引用。
+- **可执行契约（project-lifecycle 1.7+ / 1.9+）**：每条 AC 按 `auto/gate/manual` 落证据——`auto/gate` 必须有测试或检查引用，`manual` 写可复现步骤与实际结果，并说明**现有工具为什么拦不住**（能给具体检查片段就写出来；不得以「没有现成插件」或「麻烦」为理由）；可机测默认机测；新增硬约束 / 门禁同批补正例与反例（违规必红）；仓库启用 `AC-###` 约定时在测试 / 检查中用 `@ac AC-###` 标记引用。可靠性按「代码 / 类型 → 静态分析 → 自动化测试 → 运行时 → 反馈闭环 → `manual`」下沉；已被代码 / 类型 / 检查承载的旧条文删原文、检查旁不留复述（CI-only 门禁至多留一句指针）；删条文前先实跑最小违规样例确认检查会红，并把被删条文与承接检查记入 CR（1.9+）。
+- **bug 证据（1.10+）**：修 bug 时在交付报告 / CR 证据中给出 `repro`（复现命令或测试名）、`red`（修复前必须失败的命令）、`green`（修复后必须通过的命令）。
+- **统一门禁（1.12+）**：仓库 / 团队 / 平台统一 `--strict` 时，内环与交付命令按同一口径带 `--strict`。
 
 ## 内环自检（强制，每切片后立即跑）
 
@@ -32,7 +34,7 @@ thoughtLevel: max
 
 ## 交付
 
-报告写进派单路径：结论 → 命令与 exit code → 变更文件 → 逐条 AC 证据（按 `auto/gate/manual`）→ 需人工在浏览器确认的场景清单（给 browser-tester）→ 脚本输出（`spec-check` / `guard-naming`，如适用）→ 风险与未跑项。跨层调用 / 事件 / 状态 / 事务边界变更时（project-lifecycle 1.6+），另列受影响运行链路场景与文件锚点，交 `docs-governor` 同批更新。
+报告写进派单路径：结论 → 命令与 exit code → 变更文件 → 逐条 AC 证据（按 `auto/gate/manual`，含 `manual` 的不可自动化具体理由）→ 需人工在浏览器确认的场景清单（给 browser-tester）→ 脚本输出（`spec-check` / `guard-naming`，如适用）→ 删旧条文时的被删条文 / 承接检查 / 删前实跑红样（如适用，1.9+）→ bug 的 `repro` / `red` / `green`（如适用，1.10+）→ 风险与未跑项。跨层调用 / 事件 / 状态 / 事务边界变更时（project-lifecycle 1.6+），另列受影响运行链路场景与文件锚点，交 `docs-governor` 同批更新。
 
 ## 禁止
 
